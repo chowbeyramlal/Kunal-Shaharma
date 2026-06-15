@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kunal Sharma — Product Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0d;
+    --paper: #f5f1ea;
+    --accent: #c94f2a;
+    --accent2: #2a6ec9;
+    --muted: #7a7468;
+    --border: rgba(15,14,13,0.12);
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(245,241,234,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 3rem 5rem 5rem;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-tag::before {
+    content: ''; display: block; width: 24px; height: 1px;
+    background: var(--accent);
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-bio {
+    font-size: 1.05rem; line-height: 1.75;
+    color: #3a3630; max-width: 420px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink); color: var(--paper);
+    padding: 0.85rem 1.8rem;
+    border: none; cursor: pointer;
+    font-family: var(--sans); font-size: 0.82rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent; color: var(--ink);
+    padding: 0.85rem 1.8rem;
+    border: 1px solid var(--border); cursor: pointer;
+    font-family: var(--sans); font-size: 0.82rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none; display: inline-block;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-graphic {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .big-circle {
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    position: absolute;
+    animation: spin-slow 30s linear infinite;
+  }
+  .big-circle::before {
+    content: ''; position: absolute; top: 20px; left: 50%;
+    width: 8px; height: 8px; background: var(--accent);
+    border-radius: 50%; transform: translateX(-50%);
+  }
+  .mid-circle {
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    border: 0.5px solid var(--border);
+    position: absolute;
+    animation: spin-slow 20s linear infinite reverse;
+  }
+  .stat-orbs {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    padding: 2rem;
+  }
+  .orb {
+    background: white;
+    border: 0.5px solid var(--border);
+    padding: 1.5rem 1.2rem;
+    text-align: center;
+    opacity: 0; transform: translateY(20px);
+    animation: fade-up 0.6s forwards;
+  }
+  .orb:nth-child(1) { animation-delay: 0.3s; }
+  .orb:nth-child(2) { animation-delay: 0.5s; }
+  .orb:nth-child(3) { animation-delay: 0.7s; }
+  .orb:nth-child(4) { animation-delay: 0.9s; }
+  .orb-num {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+    display: block;
+  }
+  .orb-label {
+    font-size: 0.72rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted);
+    margin-top: 0.4rem; display: block; line-height: 1.4;
+  }
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+  @keyframes fade-up { to { opacity: 1; transform: translateY(0); } }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 8rem 5rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+  .section-num {
+    font-family: var(--serif); font-style: italic;
+    font-size: 1rem; color: var(--muted);
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700; letter-spacing: -0.03em;
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 1.05rem; line-height: 1.8;
+    color: #3a3630; margin-bottom: 1.5rem;
+  }
+  .about-text strong { color: var(--ink); font-weight: 500; }
+  .about-sidebar {}
+  .identity-card {
+    background: white; border: 0.5px solid var(--border);
+    padding: 2rem; margin-bottom: 1.5rem;
+  }
+  .identity-card h3 {
+    font-size: 0.7rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .trait-list { list-style: none; }
+  .trait-list li {
+    display: flex; align-items: center; gap: 12px;
+    padding: 0.6rem 0;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .trait-list li:last-child { border-bottom: none; }
+  .trait-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: var(--ink);
+    font-size: 0.88rem; padding: 0.8rem;
+    border: 0.5px solid var(--border);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover { border-color: var(--ink); background: white; }
+  .contact-icon { font-size: 1rem; width: 20px; text-align: center; }
+
+  /* ── SKILLS ── */
+  #skills {
+    background: var(--ink); color: var(--paper);
+    padding: 7rem 5rem;
+  }
+  #skills .section-header { border-bottom: 0.5px solid rgba(245,241,234,0.15); padding-bottom: 2rem; }
+  #skills .section-num { color: rgba(245,241,234,0.4); }
+  #skills h2 { color: var(--paper); }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    margin-top: 4rem;
+    border-top: 0.5px solid rgba(245,241,234,0.15);
+  }
+  .skill-block {
+    padding: 2.5rem;
+    border-right: 0.5px solid rgba(245,241,234,0.15);
+    border-bottom: 0.5px solid rgba(245,241,234,0.15);
+    transition: background 0.25s;
+    cursor: default;
+  }
+  .skill-block:hover { background: rgba(245,241,234,0.05); }
+  .skill-block:nth-child(3n) { border-right: none; }
+  .skill-title {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.8rem; font-weight: 500;
+  }
+  .skill-desc {
+    font-size: 0.92rem; line-height: 1.65;
+    color: rgba(245,241,234,0.7);
+  }
+  .tools-row {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-top: 3rem; padding-top: 3rem;
+    border-top: 0.5px solid rgba(245,241,234,0.15);
+  }
+  .tool-tag {
+    font-size: 0.78rem; letter-spacing: 0.05em;
+    padding: 0.4rem 1rem;
+    border: 0.5px solid rgba(245,241,234,0.3);
+    color: rgba(245,241,234,0.8);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tool-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── EXPERIENCE ── */
+  #experience { padding: 8rem 5rem; max-width: 1200px; margin: 0 auto; }
+  .exp-list { margin-top: 3rem; }
+  .exp-item {
+    display: grid; grid-template-columns: 180px 1fr;
+    gap: 3rem; padding: 3rem 0;
+    border-bottom: 0.5px solid var(--border);
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .exp-item.visible { opacity: 1; transform: translateY(0); }
+  .exp-meta { padding-top: 0.25rem; }
+  .exp-date {
+    font-size: 0.78rem; letter-spacing: 0.06em;
+    color: var(--muted); text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .exp-company {
+    font-size: 0.82rem; font-weight: 500; color: var(--accent);
+  }
+  .exp-content {}
+  .exp-role {
+    font-family: var(--serif); font-size: 1.6rem;
+    font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.92rem; line-height: 1.7;
+    color: #3a3630; padding: 0.4rem 0;
+    padding-left: 1.2rem; position: relative;
+  }
+  .exp-bullets li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--accent); font-size: 0.8rem;
+  }
+  .achievement-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .chip {
+    background: #f0ebe0; font-size: 0.75rem;
+    padding: 0.3rem 0.9rem; color: var(--ink);
+    letter-spacing: 0.04em; border: 0.5px solid var(--border);
+  }
+  .chip.accent { background: #fbe8e2; color: var(--accent); border-color: rgba(201,79,42,0.2); }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements {
+    background: #ede8df;
+    padding: 7rem 5rem;
+  }
+  #achievements .inner { max-width: 1200px; margin: 0 auto; }
+  .ach-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--border); margin-top: 4rem;
+  }
+  .ach-card {
+    background: var(--paper);
+    padding: 2.5rem 2rem;
+    position: relative; overflow: hidden;
+    transition: background 0.25s;
+  }
+  .ach-card:hover { background: white; }
+  .ach-num {
+    font-family: var(--serif); font-style: italic;
+    font-size: 3.5rem; font-weight: 300;
+    color: rgba(201,79,42,0.15); line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .ach-title {
+    font-size: 0.95rem; font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .ach-body {
+    font-size: 0.85rem; line-height: 1.6; color: var(--muted);
+  }
+
+  /* ── EDUCATION ── */
+  #education { padding: 8rem 5rem; max-width: 1200px; margin: 0 auto; }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+  .edu-card {
+    border: 0.5px solid var(--border);
+    padding: 2rem; background: white;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .edu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
+  .edu-year {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.8rem;
+  }
+  .edu-degree { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.4rem; }
+  .edu-school { font-size: 0.88rem; color: var(--muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: var(--paper);
+    padding: 4rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-name { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    text-decoration: none; color: rgba(245,241,234,0.5);
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--paper); }
+
+  /* ── TAB SWITCHER ── */
+  .mode-switcher {
+    display: flex; align-items: center;
+    background: rgba(15,14,13,0.06);
+    border-radius: 100px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .mode-btn {
+    font-family: var(--sans); font-size: 0.75rem;
+    letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 0.45rem 1.1rem; border: none; cursor: pointer;
+    border-radius: 100px; background: transparent;
+    color: var(--muted); transition: all 0.25s; font-weight: 400;
+  }
+  .mode-btn.active {
+    background: var(--ink); color: var(--paper);
+  }
+  .mode-btn.personal-active {
+    background: #7c3aed; color: white;
+  }
+
+  /* ── WORLD VISIBILITY ── */
+  #world-professional { display: block; }
+  #world-personal { display: none; }
+  body.personal-mode #world-professional { display: none; }
+  body.personal-mode #world-personal { display: block; }
+  body.personal-mode nav { background: rgba(15,10,25,0.92); border-bottom-color: rgba(255,255,255,0.1); }
+  body.personal-mode .nav-logo { color: #e2d9f3; }
+  body.personal-mode .nav-links a { color: rgba(226,217,243,0.5); }
+  body.personal-mode .nav-links a:hover { color: #e2d9f3; }
+  body.personal-mode .mode-switcher { background: rgba(255,255,255,0.1); }
+  body.personal-mode .mode-btn { color: rgba(226,217,243,0.5); }
+
+  /* ── PERSONAL WORLD ── */
+  #world-personal {
+    background: #0d0a14;
+    color: #e2d9f3;
+    min-height: 100vh;
+  }
+
+  /* Personal Hero */
+  #p-hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 8rem 5rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .p-bg-text {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--serif); font-size: 28vw; font-weight: 700;
+    color: rgba(124,58,237,0.04); white-space: nowrap;
+    pointer-events: none; user-select: none; line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .p-tag {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #a78bfa; font-weight: 500; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .p-tag::before { content: ''; display: block; width: 24px; height: 1px; background: #a78bfa; }
+  #p-hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 700; line-height: 1.0; letter-spacing: -0.03em;
+    color: #e2d9f3; margin-bottom: 1.5rem;
+  }
+  #p-hero h1 em { font-style: italic; color: #a78bfa; }
+  .p-hero-sub {
+    font-size: 1.15rem; line-height: 1.8; color: rgba(226,217,243,0.65);
+    max-width: 520px; margin-bottom: 3rem; position: relative; z-index: 2;
+  }
+  .p-trait-row {
+    display: flex; flex-wrap: wrap; gap: 0.7rem;
+    position: relative; z-index: 2;
+  }
+  .p-pill {
+    font-size: 0.82rem; padding: 0.5rem 1.2rem;
+    border: 1px solid rgba(167,139,250,0.35);
+    color: #a78bfa; border-radius: 100px;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, color 0.2s;
+  }
+  .p-pill:hover { background: rgba(167,139,250,0.15); color: #c4b5fd; }
+
+  /* Vibe Cards */
+  #p-vibes {
+    padding: 6rem 5rem;
+    border-top: 0.5px solid rgba(255,255,255,0.07);
+  }
+  .p-section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 4rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.07);
+    padding-bottom: 2rem;
+  }
+  .p-section-num { font-family: var(--serif); font-style: italic; font-size: 1rem; color: rgba(226,217,243,0.3); }
+  .p-section-header h2 {
+    font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; letter-spacing: -0.03em; color: #e2d9f3;
+  }
+  .vibe-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: rgba(255,255,255,0.07);
+  }
+  .vibe-card {
+    background: #0d0a14; padding: 2.5rem 2rem;
+    transition: background 0.25s; position: relative; overflow: hidden;
+  }
+  .vibe-card:hover { background: #130f20; }
+  .vibe-emoji {
+    font-size: 2.2rem; margin-bottom: 1.2rem; display: block;
+    filter: grayscale(0.2);
+  }
+  .vibe-title {
+    font-family: var(--serif); font-size: 1.4rem; font-weight: 700;
+    color: #e2d9f3; margin-bottom: 0.7rem; line-height: 1.2;
+  }
+  .vibe-body {
+    font-size: 0.88rem; line-height: 1.7;
+    color: rgba(226,217,243,0.55);
+  }
+  .vibe-accent { color: #a78bfa; font-style: italic; }
+
+  /* Standup dream */
+  #p-standup {
+    padding: 6rem 5rem;
+    border-top: 0.5px solid rgba(255,255,255,0.07);
+    position: relative; overflow: hidden;
+  }
+  .spotlight {
+    position: absolute; top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(ellipse at top, rgba(167,139,250,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .standup-inner {
+    max-width: 700px; margin: 0 auto; text-align: center;
+    position: relative; z-index: 2;
+  }
+  .mic-icon {
+    font-size: 3rem; margin-bottom: 2rem; display: block;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  #p-standup h2 {
+    font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700; letter-spacing: -0.03em; color: #e2d9f3;
+    margin-bottom: 1.5rem;
+  }
+  #p-standup h2 em { font-style: italic; color: #a78bfa; }
+  .standup-quote {
+    font-family: var(--serif); font-style: italic;
+    font-size: 1.25rem; line-height: 1.75;
+    color: rgba(226,217,243,0.7); margin-bottom: 2rem;
+    padding: 2rem; border-left: 2px solid #7c3aed;
+    text-align: left;
+    background: rgba(124,58,237,0.06);
+  }
+  .standup-body {
+    font-size: 0.95rem; line-height: 1.8;
+    color: rgba(226,217,243,0.55);
+  }
+
+  /* Interests mosaic */
+  #p-interests {
+    padding: 6rem 5rem;
+    border-top: 0.5px solid rgba(255,255,255,0.07);
+  }
+  .interests-bento {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1px; background: rgba(255,255,255,0.07);
+    margin-top: 4rem;
+  }
+  .bento-card {
+    background: #0d0a14; padding: 2rem;
+    transition: background 0.2s;
+  }
+  .bento-card:hover { background: #130f20; }
+  .bento-card.tall { grid-row: span 2; }
+  .bento-label {
+    font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #7c3aed; margin-bottom: 0.8rem; font-weight: 500;
+  }
+  .bento-title {
+    font-family: var(--serif); font-size: 1.5rem;
+    font-weight: 700; color: #e2d9f3; line-height: 1.2; margin-bottom: 0.8rem;
+  }
+  .bento-body { font-size: 0.85rem; line-height: 1.7; color: rgba(226,217,243,0.5); }
+  .bento-big-num {
+    font-family: var(--serif); font-size: 4rem; font-weight: 700;
+    color: rgba(124,58,237,0.25); line-height: 1; margin-bottom: 0.5rem;
+  }
+  .music-list { list-style: none; margin-top: 0.8rem; }
+  .music-list li {
+    font-size: 0.82rem; color: rgba(226,217,243,0.55);
+    padding: 0.35rem 0; border-bottom: 0.5px solid rgba(255,255,255,0.07);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .music-list li:last-child { border-bottom: none; }
+  .music-list li::before { content: '♪'; color: #7c3aed; font-size: 0.7rem; }
+
+  /* Personal footer */
+  #p-footer {
+    background: #080510; padding: 4rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+    border-top: 0.5px solid rgba(255,255,255,0.07);
+  }
+  .p-footer-name { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; color: #e2d9f3; }
+  .p-footer-note { font-size: 0.82rem; color: rgba(226,217,243,0.35); font-style: italic; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 3rem 1.5rem 2rem; }
+    .hero-right { min-height: 300px; }
+    #about, #experience, #education { padding: 5rem 1.5rem; }
+    .about-grid, .edu-grid { grid-template-columns: 1fr; }
+    #skills { padding: 5rem 1.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .skill-block { border-right: none; }
+    #achievements { padding: 5rem 1.5rem; }
+    .ach-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    footer { flex-direction: column; padding: 3rem 1.5rem; }
+    #p-hero { padding: 7rem 1.5rem 4rem; }
+    #p-vibes, #p-standup, #p-interests { padding: 4rem 1.5rem; }
+    .vibe-grid { grid-template-columns: 1fr; }
+    .interests-bento { grid-template-columns: 1fr; }
+    .bento-card.tall { grid-row: span 1; }
+    #p-footer { flex-direction: column; padding: 3rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">KS</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#achievements">Wins</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+  <div class="mode-switcher">
+    <button class="mode-btn active" id="btn-pro" onclick="switchMode('professional')">Professional</button>
+    <button class="mode-btn" id="btn-personal" onclick="switchMode('personal')">The Human</button>
+  </div>
+</nav>
+
+<!-- ══════════ PROFESSIONAL WORLD ══════════ -->
+<div id="world-professional">
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Product Manager · Mumbai</p>
+    <h1>Kunal<br><em>Sharma</em></h1>
+    <p class="hero-bio">
+      I build products people actually use. From zero to 10M+ users on JioSphere, I turn user insight, data, and creative thinking into things that scale — and mean something.
+    </p>
+    <div class="hero-ctas">
+      <a href="#experience" class="btn-primary">See my work</a>
+      <a href="mailto:kunal22sh@gmail.com" class="btn-ghost">Say hello</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-graphic">
+      <div class="big-circle"></div>
+      <div class="mid-circle"></div>
+      <div class="stat-orbs">
+        <div class="orb">
+          <span class="orb-num">10M+</span>
+          <span class="orb-label">Users on<br>JioSphere</span>
+        </div>
+        <div class="orb">
+          <span class="orb-num">200%</span>
+          <span class="orb-label">Engagement<br>boost</span>
+        </div>
+        <div class="orb">
+          <span class="orb-num">50K</span>
+          <span class="orb-label">Desktop users<br>in 2 weeks</span>
+        </div>
+        <div class="orb">
+          <span class="orb-num">Top 4</span>
+          <span class="orb-label">Browser in<br>India 2024</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-num">01.</span>
+    <h2>Who I am</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a Product Manager who straddles <strong>creative intuition and analytical rigour</strong>. My background spans fintech strategy, browser product growth, and cross-functional leadership — all at the intersection of user empathy and business outcomes.
+      </p>
+      <p>
+        Before product, I worked in finance and marketing. That unusual path gave me something most PMs don't have: I can <strong>read a P&L, run a campaign, and sketch a user flow</strong> — often in the same afternoon.
+      </p>
+      <p>
+        At Jio Platforms, I took JioSphere from a concept to <strong>India's top-emerging browser</strong> — a product now trusted by 10M+ users. The secret? Treating users as collaborators, not metrics.
+      </p>
+      <p>
+        I hold a PGP in <strong>Digital Media & Marketing Communications</strong> from Jio Institute, which means I think as much about storytelling as I do about sprint velocity.
+      </p>
+    </div>
+    <div class="about-sidebar">
+      <div class="identity-card">
+        <h3>Who I work best with</h3>
+        <ul class="trait-list">
+          <li><span class="trait-dot"></span>Teams that move fast and argue well</li>
+          <li><span class="trait-dot"></span>Founders who want a PM, not a yes-person</li>
+          <li><span class="trait-dot"></span>Engineers who care about the product</li>
+          <li><span class="trait-dot"></span>Designers with strong opinions</li>
+          <li><span class="trait-dot"></span>Problems that haven't been solved yet</li>
+        </ul>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:kunal22sh@gmail.com" class="contact-link">
+          <span class="contact-icon">✉</span>
+          kunal22sh@gmail.com
+        </a>
+        <a href="https://linkedin.com/in/kunal-sharma-pm" target="_blank" class="contact-link">
+          <span class="contact-icon">in</span>
+          linkedin.com/in/kunal-sharma-pm
+        </a>
+        <a href="tel:+917021833799" class="contact-link">
+          <span class="contact-icon">☎</span>
+          +91 70218 33799
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header" style="max-width:1200px;margin:0 auto;">
+    <span class="section-num">02.</span>
+    <h2>What I do</h2>
+  </div>
+  <div class="skills-grid" style="max-width:1200px;margin:4rem auto 0;">
+    <div class="skill-block">
+      <p class="skill-title">Product Growth</p>
+      <p class="skill-desc">Scaling products from early adoption to mass users — through acquisition funnels, retention mechanics, and engagement loops that don't feel manipulative.</p>
+    </div>
+    <div class="skill-block">
+      <p class="skill-title">Roadmap Ownership</p>
+      <p class="skill-desc">Translating ambiguous business goals into a prioritised, sequenced backlog. Saying no with data. Saying yes with conviction.</p>
+    </div>
+    <div class="skill-block">
+      <p class="skill-title">Fintech Strategy</p>
+      <p class="skill-desc">Deep experience in payments, rewards, and blockchain-based loyalty products — specifically where fintech meets consumer engagement.</p>
+    </div>
+    <div class="skill-block">
+      <p class="skill-title">Data-Driven Decisions</p>
+      <p class="skill-desc">Defining the right metrics, instrumenting products, and using analytics to challenge assumptions — not just confirm them.</p>
+    </div>
+    <div class="skill-block">
+      <p class="skill-title">GTM Strategy</p>
+      <p class="skill-desc">Coordinating launches across engineering, marketing, and ops. From Scapia campaign execution to browser positioning against Chrome and Edge.</p>
+    </div>
+    <div class="skill-block">
+      <p class="skill-title">Stakeholder Craft</p>
+      <p class="skill-desc">Building alignment with engineering, UX, leadership, and partners. Not via slides alone — via genuine collaboration and consistent follow-through.</p>
+    </div>
+  </div>
+  <div class="tools-row" style="max-width:1200px;margin:0 auto;">
+    <span class="tool-tag">Google Analytics</span>
+    <span class="tool-tag">Power BI</span>
+    <span class="tool-tag">Figma</span>
+    <span class="tool-tag">Jira</span>
+    <span class="tool-tag">SAP</span>
+    <span class="tool-tag">Microsoft Office Suite</span>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">03.</span>
+    <h2>Where I've been</h2>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item" data-scroll>
+      <div class="exp-meta">
+        <p class="exp-date">Jul 2023 – Present</p>
+        <p class="exp-company">Jio Platforms</p>
+      </div>
+      <div class="exp-content">
+        <h3 class="exp-role">Product Manager</h3>
+        <ul class="exp-bullets">
+          <li>Spearheaded growth for JioSphere Browser — 50K+ desktop users in 2 weeks post-launch; 10M+ cumulative users across variants.</li>
+          <li>Defined end-to-end product roadmap improving DAU/MAU and session duration through continuous feature work.</li>
+          <li>Improved sprint efficiency by ~20% through tighter collaboration with engineering and UX.</li>
+          <li>Led benchmarking against Chrome, Brave, and Edge — secured JioSphere's rank among top emerging browsers in India (2024).</li>
+          <li>Championed JioCoin blockchain rewards integration — 200% lift in daily active engagement.</li>
+          <li>Partnered with marketing on D2C acquisition campaigns with measurable growth in in-app transactions.</li>
+        </ul>
+        <div class="achievement-chips">
+          <span class="chip accent">10M+ users</span>
+          <span class="chip accent">+200% DAE</span>
+          <span class="chip">Top browser India</span>
+          <span class="chip">Blockchain rewards</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item" data-scroll>
+      <div class="exp-meta">
+        <p class="exp-date">May 2020 – Jul 2022</p>
+        <p class="exp-company">Reliance Life Sciences</p>
+      </div>
+      <div class="exp-content">
+        <h3 class="exp-role">Accountant</h3>
+        <ul class="exp-bullets">
+          <li>Automated MIS reporting workflows, cutting manual effort by 30%.</li>
+          <li>Managed budgeting and financial planning for multiple business verticals.</li>
+        </ul>
+        <div class="achievement-chips">
+          <span class="chip">30% effort saved</span>
+          <span class="chip">Financial planning</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item" data-scroll>
+      <div class="exp-meta">
+        <p class="exp-date">Jun 2019 – Apr 2020</p>
+        <p class="exp-company">ARP Inks</p>
+      </div>
+      <div class="exp-content">
+        <h3 class="exp-role">Marketing Assistant</h3>
+        <ul class="exp-bullets">
+          <li>Strengthened B2B partnerships and optimised vendor operations.</li>
+          <li>Expanded regional distribution by 15%.</li>
+        </ul>
+        <div class="achievement-chips">
+          <span class="chip">+15% distribution</span>
+          <span class="chip">B2B partnerships</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="inner">
+    <div class="section-header">
+      <span class="section-num">04.</span>
+      <h2>The wins</h2>
+    </div>
+    <div class="ach-grid">
+      <div class="ach-card">
+        <div class="ach-num">01</div>
+        <h3 class="ach-title">Top 4 — IWBDC 2024</h3>
+        <p class="ach-body">Secured JioSphere's position as a top-four browser in India at the India Web Browser Development Challenge, competing against established names.</p>
+      </div>
+      <div class="ach-card">
+        <div class="ach-num">02</div>
+        <h3 class="ach-title">2 major releases in 4 months</h3>
+        <p class="ach-body">Delivered two significant product releases with full cross-functional alignment — engineering, UX, and marketing — without slipping dates.</p>
+      </div>
+      <div class="ach-card">
+        <div class="ach-num">03</div>
+        <h3 class="ach-title">30% of quarterly target in 2 weeks</h3>
+        <p class="ach-body">During the Scapia campaign, outperformed growth projections significantly — hitting 30% of the full-quarter target within just the first two weeks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header">
+    <span class="section-num">05.</span>
+    <h2>How I got here</h2>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <p class="edu-year">2023</p>
+      <h3 class="edu-degree">PGP in Digital Media &amp; Marketing Communications</h3>
+      <p class="edu-school">Jio Institute</p>
+    </div>
+    <div class="edu-card">
+      <p class="edu-year">2019</p>
+      <h3 class="edu-degree">Bachelor of Commerce</h3>
+      <p class="edu-school">University of Mumbai</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Kunal Sharma</div>
+  <div class="footer-links">
+    <a href="mailto:kunal22sh@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/kunal-sharma-pm" target="_blank">LinkedIn</a>
+    <a href="tel:+917021833799">Call</a>
+  </div>
+</footer>
+
+</div><!-- end #world-professional -->
+
+<!-- ══════════ PERSONAL WORLD ══════════ -->
+<div id="world-personal">
+
+  <!-- PERSONAL HERO -->
+  <section id="p-hero">
+    <div class="p-bg-text">Kunal</div>
+    <p class="p-tag">Born in Indore · Living in Mumbai · Fully himself</p>
+    <h1>Not just a PM.<br><em>Also a person.</em></h1>
+    <p class="p-hero-sub">
+      I grew up in Indore — the city that taught me that the best ideas happen over food, that laughter is a form of intelligence, and that old songs know things new ones don't. Here's the rest of me.
+    </p>
+    <div class="p-trait-row">
+      <span class="p-pill">Quirky & proud of it</span>
+      <span class="p-pill">Foodie from Indore</span>
+      <span class="p-pill">Old music soul</span>
+      <span class="p-pill">Skit brainstormer</span>
+      <span class="p-pill">Copywriting nerd</span>
+      <span class="p-pill">Aspiring standup comic</span>
+      <span class="p-pill">Creative ideation addict</span>
+    </div>
+  </section>
+
+  <!-- VIBES -->
+  <section id="p-vibes">
+    <div class="p-section-header">
+      <span class="p-section-num">01.</span>
+      <h2>The things that make me, me</h2>
+    </div>
+    <div class="vibe-grid">
+      <div class="vibe-card">
+        <span class="vibe-emoji">🌶️</span>
+        <h3 class="vibe-title">Born in Indore, wired differently</h3>
+        <p class="vibe-body">Indore didn't just give me poha and bhutte ka kees — it gave me a sensibility. A city that's loud, warm, opinionated, and always in the middle of a conversation. <span class="vibe-accent">I carry that wherever I go.</span></p>
+      </div>
+      <div class="vibe-card">
+        <span class="vibe-emoji">🍽️</span>
+        <h3 class="vibe-title">Food is research</h3>
+        <p class="vibe-body">I'm a foodie the way some people are audiophiles — obsessively, with opinions. Every new dish is a user experience. <span class="vibe-accent">What was the insight? Did it deliver on the promise?</span></p>
+      </div>
+      <div class="vibe-card">
+        <span class="vibe-emoji">🎵</span>
+        <h3 class="vibe-title">Old music, always</h3>
+        <p class="vibe-body">Kishore Kumar on a Monday morning. Gulzar when it rains. RD Burman when I need to think. <span class="vibe-accent">Old music doesn't age — it just gets more right.</span></p>
+      </div>
+      <div class="vibe-card">
+        <span class="vibe-emoji">✍️</span>
+        <h3 class="vibe-title">Words are my other tool</h3>
+        <p class="vibe-body">Copywriting, skit writing, creative ideation — I've always been someone who plays with language. A well-crafted line does what a deck of 40 slides can't. <span class="vibe-accent">Brevity is a superpower.</span></p>
+      </div>
+      <div class="vibe-card">
+        <span class="vibe-emoji">🧠</span>
+        <h3 class="vibe-title">Brainstorming is my sport</h3>
+        <p class="vibe-body">Give me a whiteboard, bad Wi-Fi, and a half-formed problem. I'll emerge three hours later with seventeen ideas — one of them actually good. <span class="vibe-accent">The other sixteen were necessary.</span></p>
+      </div>
+      <div class="vibe-card">
+        <span class="vibe-emoji">😄</span>
+        <h3 class="vibe-title">Funny — allegedly</h3>
+        <p class="vibe-body">My humour is best described as: Indori wit meets PM-brain. Deadpan observations about product failures. Jokes about roadmaps that go nowhere. <span class="vibe-accent">My colleagues laugh. Mostly.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STANDUP DREAM -->
+  <section id="p-standup">
+    <div class="spotlight"></div>
+    <div class="standup-inner">
+      <span class="mic-icon">🎤</span>
+      <h2>The dream I haven't<br><em>chased yet</em></h2>
+      <div class="standup-quote">
+        "Standup comedy is just user research with a punchline. You're testing your hypothesis in front of a live audience with immediate feedback. The stakes are the same — either it lands, or you've misread the room entirely."
+      </div>
+      <p class="standup-body">
+        Standup has always been on the list. Not as a career pivot — as a creative outlet for someone who's spent years observing how people behave, what they expect, and where reality disappoints them. That gap between expectation and experience? That's a product bug. It's also the best comedy material in the world. One day, a stage. Until then, a very patient team.
+      </p>
+    </div>
+  </section>
+
+  <!-- INTERESTS BENTO -->
+  <section id="p-interests">
+    <div class="p-section-header">
+      <span class="p-section-num">02.</span>
+      <h2>More of the picture</h2>
+    </div>
+    <div class="interests-bento">
+      <div class="bento-card tall">
+        <p class="bento-label">Creative side</p>
+        <h3 class="bento-title">Copywriting & creative ideation</h3>
+        <p class="bento-body">
+          There's a specific joy in finding the exact right words for something. Whether it's a campaign headline, a skit concept, or just a WhatsApp caption that makes someone snort-laugh — I've always been drawn to the craft of communicating with economy and punch.
+        </p>
+        <p class="bento-body" style="margin-top:1rem;">
+          It's the same muscle as product thinking: what's the core insight? What's the one thing you want someone to feel? Strip everything else. Say that.
+        </p>
+      </div>
+      <div class="bento-card">
+        <p class="bento-label">Home city</p>
+        <div class="bento-big-num">IND</div>
+        <h3 class="bento-title" style="font-size:1.1rem;">Indore, always</h3>
+        <p class="bento-body">The food capital. The wit capital. My baseline for what good actually means.</p>
+      </div>
+      <div class="bento-card">
+        <p class="bento-label">Music palette</p>
+        <ul class="music-list">
+          <li>Kishore Kumar</li>
+          <li>RD Burman</li>
+          <li>Gulzar</li>
+          <li>Mohammad Rafi</li>
+          <li>Lata Mangeshkar</li>
+        </ul>
+      </div>
+      <div class="bento-card">
+        <p class="bento-label">The PM–human crossover</p>
+        <h3 class="bento-title" style="font-size:1.1rem;">Why personality matters at work</h3>
+        <p class="bento-body">The quirks aren't separate from the job. The food obsessive notices when an experience isn't satisfying. The comedy writer knows how to land a message. The brainstormer never settles for the first idea.</p>
+      </div>
+      <div class="bento-card">
+        <p class="bento-label">Currently brainstorming</p>
+        <h3 class="bento-title" style="font-size:1.1rem;">Skit ideas nobody asked for</h3>
+        <p class="bento-body">A three-act comedy about a product roadmap that achieves sentience. A mockumentary about DAU. A one-man show about onboarding flows. Working title: <em style="color:#a78bfa;">Beta User</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAL FOOTER -->
+  <div id="p-footer">
+    <div class="p-footer-name">Kunal Sharma</div>
+    <p class="p-footer-note">That's the whole person. Resume on the other tab.</p>
+  </div>
+
+</div><!-- end #world-personal -->
+
+<script>
+  // Mode switching
+  function switchMode(mode) {
+    const body = document.body;
+    const btnPro = document.getElementById('btn-pro');
+    const btnPersonal = document.getElementById('btn-personal');
+    if (mode === 'personal') {
+      body.classList.add('personal-mode');
+      btnPro.classList.remove('active');
+      btnPersonal.classList.remove('active');
+      btnPersonal.classList.add('active', 'personal-active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      body.classList.remove('personal-mode');
+      btnPersonal.classList.remove('active', 'personal-active');
+      btnPro.classList.remove('active');
+      btnPro.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  // Scroll-triggered experience items
+  const items = document.querySelectorAll('[data-scroll]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach(i => io.observe(i));
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  const navIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.style.color = '');
+        const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+        if (active) active.style.color = 'var(--ink)';
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => navIO.observe(s));
+</script>
+</body>
+</html>
